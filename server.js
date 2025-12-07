@@ -68,6 +68,11 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Handle common static file requests (favicon, robots.txt, etc.)
+app.get('/favicon.ico', (req, res) => res.status(204).end());
+app.get('/robots.txt', (req, res) => res.status(204).end());
+app.get(/\.(svg|ico|png|jpg|jpeg|gif|webp)$/i, (req, res) => res.status(404).json({ success: false, message: 'Not Found' }));
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
